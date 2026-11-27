@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LazyPOS-ERP - Admin Control Center</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <style>
+        .admin-stat-card {
+            background: var(--card-bg, #1e293b);
+            border-radius: 10px;
+            padding: 1.2rem;
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid var(--border-color, rgba(255,255,255,0.08));
+            box-shadow: var(--card-shadow);
+        }
+        .admin-stat-title {
+            color: var(--text-color-muted, #94a3b8);
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+        .admin-stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-color, #f8fafc);
+        }
+        .btn-block {
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        .btn-block:hover {
+            background: #dc2626;
+        }
+        .btn-unblock {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        .btn-unblock:hover {
+            background: #059669;
+        }
+        .badge-blocked {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid #ef4444;
+        }
+        .badge-active {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid #10b981;
+        }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <div id="admin-login-container">
+        <h2>Admin Panel Login</h2>
+        <img src="assets/images/logo.png" alt="Logo" class="login-logo" onerror="this.style.display='none'">
+        <form id="admin-login-form">
+            <input type="email" id="admin-login-email" placeholder="Admin Email" required>
+            <input type="password" id="admin-login-password" placeholder="Admin Password" required>
+            <button type="submit">Admin Login <i class="fas fa-user-shield"></i></button>
+        </form>
+    </div>
+
+    <div id="admin-panel-container" style="display: none;">
+        <header class="admin-header" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: var(--nav-bg, #0f172a); border-bottom: 1px solid var(--border-color);">
+            <h1 style="margin:0; font-size: 1.5rem;"><i class="fas fa-shield-alt" style="color: var(--primary-color);"></i> LazyPOS-ERP Admin Control Center</h1>
+            <button id="admin-logout-btn" class="btn-secondary" style="padding: 8px 16px;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </header>
+
+        <main class="admin-main" style="padding: 2rem; max-width: 1400px; margin: 0 auto;">
+            
+            <!-- Master Admin Summary Stat Cards -->
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-title"><i class="fas fa-users"></i> Total Registered Clients</div>
+                    <div class="admin-stat-value" id="stat-total-clients">0</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-title"><i class="fas fa-user-check" style="color: #10b981;"></i> Active Clients</div>
+                    <div class="admin-stat-value" id="stat-active-clients" style="color: #10b981;">0</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-title"><i class="fas fa-user-slash" style="color: #ef4444;"></i> Blocked Clients</div>
+                    <div class="admin-stat-value" id="stat-blocked-clients" style="color: #ef4444;">0</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-title"><i class="fas fa-chart-line" style="color: #3b82f6;"></i> System Today Sales</div>
+                    <div class="admin-stat-value" id="stat-today-system-sales" style="color: #3b82f6;">PKR 0.00</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-title"><i class="fas fa-hand-holding-usd" style="color: #8b5cf6;"></i> Today 1% Software Fee</div>
+                    <div class="admin-stat-value" id="stat-today-system-fee" style="color: #8b5cf6;">PKR 0.00</div>
+                </div>
+            </div>
+
+            <!-- Create New Client Form Card -->
+            <section class="form-card" style="margin-bottom: 2rem;">
+                <h3><i class="fas fa-user-plus"></i> Create New Client Account</h3>
+                <form id="create-client-form">
+                    <div class="form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <div class="form-group">
+                            <label for="client-email">Client Email:</label>
+                            <input type="email" id="client-email" placeholder="newclient@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-password">Initial Password:</label>
+                            <input type="password" id="client-password" placeholder="Set a temporary password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-plan">Subscription Plan:</label>
+                            <select id="client-plan" required>
+                                <option value="basic" selected>Basic</option>
+                                <option value="standard">Standard</option>
+                                <option value="premium">Premium</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-currency">Default Currency:</label>
+                            <input type="text" id="client-currency" value="PKR" maxlength="5" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 1.2rem; padding: 10px 20px;"><i class="fas fa-plus-circle"></i> Create Client</button>
+                </form>
+                <div id="create-client-message" style="margin-top: 1rem;"></div>
+            </section>
+
+            <!-- Master Clients Overview Table -->
+            <section class="table-container">
+                 <h3><i class="fas fa-users-cog"></i> Client Accounts & 1% Daily Software Usage Fee Monitor</h3>
+                 <div class="table-wrapper" style="overflow-x: auto;">
+                     <table id="clients-table">
+                        <thead>
+                            <tr>
+                                <th>Client Details</th>
+                                <th>Plan & Currency</th>
+                                <th>Today Sales</th>
+                                <th>Today 1% Fee</th>
+                                <th>Today Fee Status</th>
+                                <th>Account Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-table-body">
+                            <tr><td colspan="7" style="text-align:center;">Loading client accounts...</td></tr>
+                        </tbody>
+                    </table>
+                 </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-functions.js"></script>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

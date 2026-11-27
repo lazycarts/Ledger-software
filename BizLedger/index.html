@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LazyPOS-ERP - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+</head>
+<body class="dark-theme"> <div id="login-container">
+        <h2>LazyPOS-ERP Login</h2>
+        <img src="assets/images/logo.png" alt="Logo" class="login-logo"> <form id="login-form">
+            <input type="email" id="login-email" placeholder="Email Address" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button type="submit">Login <i class="fas fa-sign-in-alt"></i></button>
+        </form>
+        </div>
+
+    <div id="app-container" style="display: none;">
+        <nav id="sidebar">
+            <div id="sidebar-header">
+                <img src="assets/images/logo.png" alt="Logo" id="app-logo">
+                <h2 id="app-title">LazyPOS-ERP</h2>
+                <button id="menu-close-btn" aria-label="Close Menu">&times;</button>
+            </div>
+            <ul id="nav-menu">
+                <li class="nav-item active" data-page="page-dashboard"><a><i class="fas fa-tachometer-alt fa-fw"></i> Dashboard</a></li>
+                <li class="nav-item" data-page="page-inventory"><a><i class="fas fa-boxes fa-fw"></i> Inventory</a></li>
+                <li class="nav-item" data-page="page-sales"><a><i class="fas fa-cash-register fa-fw"></i> Sales (POS)</a></li>
+                <li class="nav-item" data-page="page-returns"><a><i class="fas fa-undo fa-fw"></i> Sales Returns</a></li>
+                <li class="nav-item" data-page="page-purchase-orders"><a><i class="fas fa-receipt fa-fw"></i> Purchase Orders</a></li>
+                <li class="nav-item" data-page="page-expenses"><a><i class="fas fa-file-invoice-dollar fa-fw"></i> Expenses</a></li>
+                <li class="nav-item" data-page="page-reports"><a><i class="fas fa-chart-line fa-fw"></i> Reports</a></li>
+                <li class="nav-item" data-page="page-invoicing"><a><i class="fas fa-file-invoice fa-fw"></i> Create Invoice</a></li>
+                <li class="nav-item" data-page="page-invoice-history"><a><i class="fas fa-history fa-fw"></i> Invoice History</a></li>
+                <li class="nav-item" data-page="page-order-taker"><a><i class="fas fa-clipboard-list fa-fw"></i> Order Taker</a></li>
+                <li class="nav-item" data-page="page-supply-man"><a><i class="fas fa-truck-loading fa-fw"></i> Supply Man</a></li>
+                <li class="nav-item" data-page="page-contacts"><a><i class="fas fa-address-book fa-fw"></i> Contacts</a></li>
+                <li class="nav-item" data-page="page-khata"><a><i class="fas fa-book fa-fw"></i> Khata (Ledger)</a></li>
+                <li class="nav-item" data-page="page-billings"><a><i class="fas fa-file-invoice-dollar fa-fw"></i> Billings & Payments</a></li>
+                <li class="nav-item" data-page="page-settings"><a><i class="fas fa-cog fa-fw"></i> Settings</a></li>
+                <li class="nav-item premium-feature" data-page="page-staff-roles"><a><i class="fas fa-users-cog fa-fw"></i> Staff</a></li>
+            </ul>
+            <div id="user-profile">
+                <span id="user-email">user@email.com</span>
+                <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <main id="main-content">
+            <header id="mobile-header">
+                <button id="menu-toggle-btn" aria-label="Open Menu"><span></span><span></span><span></span></button>
+                <h1 id="mobile-page-title">Dashboard</h1>
+            </header>
+
+            <section class="page" id="page-dashboard">
+                 <div class="page-header">
+                    <h1>Dashboard Overview</h1>
+                    <div class="date-filter-container" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <label for="dashboard-date-range">Period:</label>
+                        <select id="dashboard-date-range">
+                            <option value="today" selected>Today</option>
+                            <option value="yesterday">Yesterday</option>
+                            <option value="7d">Last 7 Days</option>
+                            <option value="1m">This Month</option>
+                            <option value="3m">Last 3 Months</option>
+                            <option value="6m">Last 6 Months</option>
+                            <option value="12m">Last 12 Months</option>
+                            <option value="custom">Custom Date Range</option>
+                        </select>
+                        <div id="dashboard-custom-date-container" style="display: none; align-items: center; gap: 6px;">
+                            <input type="date" id="dash-custom-start-date" style="padding: 4px 8px; font-size: 0.85rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--card-bg); color: var(--text-color);">
+                            <span style="font-size: 0.85rem; color: var(--text-color-muted);">to</span>
+                            <input type="date" id="dash-custom-end-date" style="padding: 4px 8px; font-size: 0.85rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--card-bg); color: var(--text-color);">
+                            <button id="dash-custom-apply-btn" class="btn-primary" style="padding: 4px 10px; font-size: 0.85rem;"><i class="fas fa-filter"></i> Apply</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="dashboard-main-grid">
+                    <div id="dashboard-stats-row">
+                        <div class="stat-card"><h4>Products</h4><p id="dash-stat-total-products">0</p><span>(Inventory Count)</span></div>
+                        <div class="stat-card"><h4>Stock Value</h4><p id="dash-stat-stock-value">PKR 0.00</p><span>(Est. Buy Cost)</span></div>
+                        <div class="stat-card" style="border-left-color: #25D366;"><h4>Remaining Units</h4><p id="dash-stat-total-stock-units">0</p><span style="color:#25D366;">(Stock in Hand)</span></div>
+                        <div class="stat-card low-stock-card"><h4>Low Stock</h4><p id="dash-stat-low-stock-count">0</p><span>(Needs Reorder)</span></div>
+                        <div class="stat-card"><h4>Sales <span id="dash-sales-period">(Period)</span></h4><p id="dash-stat-total-sales">PKR 0.00</p><span>(Revenue)</span></div>
+                        <div class="stat-card" style="border-left-color: #10b981;"><h4>Gross Profit (GP) <span id="dash-gp-period">(Period)</span></h4><p id="dash-stat-gross-profit" style="color:#10b981;">PKR 0.00</p><span>(Sales - Returns - BuyCost)</span></div>
+                        <div class="stat-card" style="border-left-color: #3b82f6;"><h4>Net Profit <span id="dash-profit-period">(Period)</span></h4><p id="dash-stat-net-profit" style="color:#3b82f6;">PKR 0.00</p><span>(GP - Expenses)</span></div>
+                        <div class="stat-card low-stock-card"><h4>Returns <span id="dash-returns-period">(Period)</span></h4><p id="dash-stat-total-returns">PKR 0.00</p><span>(Refunded Value)</span></div>
+                    </div>
+                    <div class="dashboard-chart-card form-card"><h3>Sales Trend <span id="dash-sales-chart-period">(Period)</span></h3><div class="chart-wrapper"><canvas id="dashboard-sales-chart"></canvas></div></div>
+                    <div class="dashboard-chart-card form-card"><h3>Expenses <span id="dash-expenses-chart-period">(Period)</span></h3><div class="chart-wrapper"><canvas id="dashboard-expenses-chart"></canvas></div></div>
+                    <div class="table-container dashboard-remaining-stock-table"><h3><i class="fas fa-boxes" style="color:var(--primary-color);"></i> Remaining Stock Status</h3><div class="table-wrapper" style="max-height: 280px; overflow-y: auto;"><table id="remaining-stock-table"><thead><tr><th>Product</th><th>Stock Qty</th><th>Sell Price</th><th>Status</th></tr></thead><tbody id="remaining-stock-body"></tbody></table></div></div>
+                    <div class="table-container dashboard-low-stock-table"><h3><i class="fas fa-exclamation-triangle low-stock-icon"></i> Low Stock Alerts</h3><div class="table-wrapper" style="max-height: 280px; overflow-y: auto;"><table id="low-stock-table"><thead><tr><th>Product</th><th>Stock</th><th>Reorder Pt.</th></tr></thead><tbody id="low-stock-body"></tbody></table></div></div>
+                    <div class="dashboard-activity-feed form-card"><h3>Recent Activity</h3><div id="activity-feed-content"><p>No recent activity.</p></div></div>
+                </div>
+            </section>
+
+            <section class="page" id="page-inventory" style="display: none;">
+                 <div class="page-header"><h1>Inventory Management</h1></div>
+                 <form id="add-product-form" class="form-card"><h3><i class="fas fa-plus-circle"></i> Add New Product</h3><div class="form-grid"><div class="form-group"><label for="product-name">Product Name:</label><input type="text" id="product-name" required></div><div class="form-group"><label for="product-category">Category:</label><input type="text" id="product-category" list="category-list" placeholder="Select or type category..."><datalist id="category-list"></datalist></div><div class="form-group"><label for="product-unit">Unit Type:</label><select id="product-unit"><option value="Pcs" selected>Pcs (Units/Pieces)</option><option value="Kg">Kg (Kilograms)</option><option value="Ltr">Ltr (Liters)</option><option value="Gm">Gm (Grams)</option><option value="Ml">Ml (Milliliters)</option><option value="Box">Box (Boxes)</option><option value="Pack">Pack (Packs)</option></select></div><div class="form-group"><label for="product-stock">Opening Stock:</label><input type="number" id="product-stock" value="0" min="0" step="any" required></div><div class="form-group"><label for="product-reorder-point">Reorder Point:</label><input type="number" id="product-reorder-point" min="0" step="any"><small>Leave 0 for no alert.</small></div><div class="form-group"><label for="product-buy-price">Buy Price (Unit):</label><input type="number" id="product-buy-price" min="0" step="0.01" required></div><div class="form-group"><label for="product-sell-price">Sell Price (Unit):</label><input type="number" id="product-sell-price" min="0" step="0.01" required></div><div class="form-group grid-full-width"><label for="product-supplier">Supplier:</label><input type="text" id="product-supplier"></div></div><button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add Product</button></form>
+                 <div class="table-container"><h3><i class="fas fa-list-ul"></i> Your Products</h3><div class="table-wrapper"><table id="products-table"><thead><tr><th>Name</th><th>Category</th><th>Stock (Unit)</th><th>Reorder Pt.</th><th>Buy Price</th><th>Sell Price</th><th>Actions</th></tr></thead><tbody id="products-table-body"></tbody></table></div></div>
+            </section>
+
+            <section class="page" id="page-sales" style="display: none;">
+                 <div class="page-header"><h1>Point of Sale (POS)</h1></div>
+                <div class="sales-grid-container"><div id="sales-product-list" class="form-card"><h3>Available Products</h3><input type="text" id="sales-search-bar" placeholder="Search..."><div id="sales-product-grid"></div></div><div id="sales-cart" class="form-card"><h3>Current Sale</h3><div id="cart-items-list"></div><hr class="cart-divider"><div class="form-group small-margin"><label for="sales-customer-name">Customer Name:</label><input type="text" id="sales-customer-name" placeholder="Walk-in Customer"></div><div class="form-group small-margin"><label for="sales-customer-phone">Phone (Opt):</label><input type="text" id="sales-customer-phone"></div><div class="cart-total-line"><strong>Subtotal:</strong><span id="cart-subtotal">PKR 0.00</span></div><div class="cart-total-line"><strong>Tax (0%):</strong><span id="cart-tax">PKR 0.00</span></div><div class="cart-total-line" id="cart-total-main"><strong>Total:</strong><span id="cart-total">PKR 0.00</span></div><div class="sales-actions"><button id="print-receipt-btn" class="btn-secondary"><i class="fas fa-print"></i> Receipt</button><button id="complete-sale-btn" class="btn-primary"><i class="fas fa-check-circle"></i> Complete Sale</button></div></div></div>
+            </section>
+
+            <section class="page" id="page-returns" style="display: none;">
+                 <div class="page-header"><h1>Sales Returns</h1></div>
+                <form id="add-return-form" class="form-card">
+                    <h3><i class="fas fa-undo"></i> Process Item Return</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="return-customer-select">Select Customer / Shop:</label>
+                            <select id="return-customer-select" required>
+                                <option value="">-- Select Customer / Shop --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="return-product-select">Select Product:</label>
+                            <select id="return-product-select" required>
+                                <option value="">-- Select Product --</option>
+                            </select>
+                            <small id="return-sold-info" style="color:var(--primary-color); font-weight:bold; margin-top:4px; display:block;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="return-unit-price">Return Unit Price (Rate):</label>
+                            <input type="number" id="return-unit-price" min="0" step="0.01" placeholder="Price per unit" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="return-quantity">Quantity Returned:</label>
+                            <input type="number" id="return-quantity" min="1" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="return-refund-amount">Total Refund Amount:</label>
+                            <input type="number" id="return-refund-amount" min="0" step="0.01" placeholder="Auto-calculated" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="return-reason">Reason for Return:</label>
+                            <input type="text" id="return-reason" placeholder="Damaged, Wrong item, Customer Mind Change...">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-check-circle"></i> Save Return & Restock</button>
+                </form>
+                <div class="table-container">
+                    <h3><i class="fas fa-list-ul"></i> Returned Items Log</h3>
+                    <div class="table-wrapper">
+                        <table id="returns-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Customer / Shop</th>
+                                    <th>Product</th>
+                                    <th>Qty</th>
+                                    <th>Unit Price</th>
+                                    <th>Total Refund</th>
+                                    <th>Reason</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="returns-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="page-purchase-orders" style="display: none;">
+                 <div class="page-header"><h1>Purchase Orders (POs)</h1></div>
+                <button id="show-create-po-btn" class="btn-primary" style="margin-bottom: 1.5rem;"><i class="fas fa-plus"></i> Create New PO</button>
+                <div class="table-container"><h3>PO History</h3><div class="table-wrapper"><table id="po-table"><thead><tr><th>Date</th><th>PO #</th><th>Supplier</th><th>Items</th><th>Status</th><th>Actions</th></tr></thead><tbody id="po-table-body"></tbody></table></div></div>
+            </section>
+
+            <section class="page" id="page-expenses" style="display: none;">
+                 <div class="page-header"><h1>Expense Tracker</h1></div>
+                <form id="add-expense-form" class="form-card"><h3><i class="fas fa-plus-circle"></i> Log Expense</h3><div class="form-grid"><div class="form-group"><label for="expense-title">Title:</label><input type="text" id="expense-title" required></div><div class="form-group"><label for="expense-amount">Amount:</label><input type="number" id="expense-amount" min="0" step="0.01" required></div><div class="form-group"><label for="expense-category">Category:</label><input type="text" id="expense-category"></div><div class="form-group"><label for="expense-date">Date:</label><input type="date" id="expense-date" required></div></div><button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add Expense</button></form>
+                <div class="table-container"><h3><i class="fas fa-list-ul"></i> Your Expenses</h3><div class="table-wrapper"><table id="expenses-table"><thead><tr><th>Date</th><th>Title</th><th>Category</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="expenses-table-body"></tbody></table></div></div>
+            </section>
+
+            <section class="page" id="page-reports" style="display: none;">
+                 <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+                     <div>
+                         <h1 style="margin:0;"><i class="fas fa-chart-line" style="color:var(--primary-color);"></i> Business Master Reports & Ledgers</h1>
+                         <p style="color:var(--text-color-muted); margin-top:4px; margin-bottom:0;">Complete financial breakdown (A-to-Z sales, returns, COGS, expenses, net profit) with exact date/time logs and printable PDF master ledger.</p>
+                     </div>
+                     <button id="download-full-ledger-pdf-btn" class="btn-primary" style="background:#25D366; color:#fff; border:none; padding:10px 18px; font-weight:bold;"><i class="fas fa-file-pdf"></i> Download Complete Master Ledger (PDF)</button>
+                 </div>
+
+                 <div class="form-card" style="margin-bottom:1.5rem;">
+                     <h3><i class="fas fa-calendar-alt"></i> Date Filter & Period Selection</h3>
+                     <div class="form-grid date-filter-grid">
+                         <div class="form-group">
+                             <label for="report-preset-select">Preset Range:</label>
+                             <select id="report-preset-select">
+                                 <option value="all">All Time</option>
+                                 <option value="today">Today</option>
+                                 <option value="7d">Last 7 Days</option>
+                                 <option value="1m">This Month</option>
+                                 <option value="3m">Last 3 Months</option>
+                                 <option value="6m">Last 6 Months</option>
+                                 <option value="12m">This Year</option>
+                                 <option value="custom">Custom Date Range</option>
+                             </select>
+                         </div>
+                         <div class="form-group">
+                             <label for="report-start-date">Start Date:</label>
+                             <input type="date" id="report-start-date">
+                         </div>
+                         <div class="form-group">
+                             <label for="report-end-date">End Date:</label>
+                             <input type="date" id="report-end-date">
+                         </div>
+                         <div class="form-group">
+                             <label>&nbsp;</label>
+                             <button id="report-filter-btn" class="btn-primary" style="padding: 12px; width:100%;"><i class="fas fa-filter"></i> Apply Filter</button>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Detailed Stats Cards Grid -->
+                 <div id="stats-grid-container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:15px; margin-bottom:1.5rem;">
+                     <div class="stat-card"><h4>Gross Sales</h4><p id="stat-total-revenue">$0.00</p><span>(POS + Field Sales)</span></div>
+                     <div class="stat-card"><h4>Sales Returns</h4><p id="stat-total-returns" style="color:var(--danger-color);">$0.00</p><span>(Spot + Refunds)</span></div>
+                     <div class="stat-card"><h4>Net Revenue</h4><p id="stat-net-revenue" style="color:#25D366;">$0.00</p><span>(Sales - Returns)</span></div>
+                     <div class="stat-card"><h4>Net COGS</h4><p id="stat-cogs">$0.00</p><span>(Buy Cost)</span></div>
+                     <div class="stat-card"><h4>Gross Profit</h4><p id="stat-gross-profit">$0.00</p><span>(NetRev - COGS)</span></div>
+                     <div class="stat-card"><h4>Expenses</h4><p id="stat-total-expenses">$0.00</p><span>(OpEx)</span></div>
+                     <div class="stat-card" id="stat-card-net-profit"><h4>Net Profit</h4><p id="stat-net-profit">$0.00</p><span>(GP - Expenses)</span></div>
+                 </div>
+
+                 <div class="table-container">
+                     <h3><i class="fas fa-list-alt"></i> Complete Transaction Master Ledger (A to Z)</h3>
+                     <div class="table-wrapper">
+                         <table id="report-ledger-table">
+                             <thead>
+                                 <tr>
+                                     <th>Date & Time</th>
+                                     <th>Type</th>
+                                     <th>Shop / Customer / Note</th>
+                                     <th>Item Details & Rates</th>
+                                     <th>Revenue / Return</th>
+                                     <th>COGS</th>
+                                     <th>Expense</th>
+                                     <th>Net Impact</th>
+                                 </tr>
+                             </thead>
+                             <tbody id="report-ledger-body"></tbody>
+                         </table>
+                     </div>
+                 </div>
+            </section>
+
+             <section class="page" id="page-invoicing" style="display: none;">
+                  <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                      <h1><i class="fas fa-file-invoice" style="color:var(--primary-color);"></i> Invoicing & Dispatch Summary</h1>
+                      <button id="print-daily-category-ledger-btn" class="btn-primary" style="background:#25D366; color:#fff; border:none; padding:10px 18px; font-weight:bold; font-size:0.95rem;">
+                          <i class="fas fa-layer-group"></i> Print Selected Category & Product Summary Ledger
+                      </button>
+                  </div>
+                 <div class="invoice-grid-container"><div id="invoice-details-form" class="form-card"><h3>Details</h3><div class="form-group"><label for="invoice-customer-select">Customer:</label><select id="invoice-customer-select" required><option value="">-- Select --</option></select></div><hr><label>Add Products:</label><input type="text" id="invoice-product-search" placeholder="Search..." style="margin-bottom: 1rem;"><div id="invoice-product-grid"></div></div><div id="invoice-preview-card" class="form-card"><h3>Preview</h3><div id="invoice-items-list"></div><hr class="cart-divider"><div class="cart-total-line"><strong>Subtotal:</strong><span id="invoice-subtotal">$0.00</span></div><div class="cart-total-line" id="invoice-total-main"><strong>Total:</strong><span id="invoice-total">$0.00</span></div><div class="invoice-actions"><button id="save-invoice-btn" class="btn-primary"><i class="fas fa-save"></i> Save</button><button id="print-invoice-btn" class="btn-secondary"><i class="fas fa-print"></i> Print/PDF</button></div></div></div>
+
+                 <!-- Category & Product Summary Ledger Table with Date Filter -->
+                 <div class="table-container" style="margin-top: 2rem;">
+                     <div style="display:flex; justify-content:space-between; align-items:center; padding: 1.2rem 1.8rem; border-bottom: 1px solid var(--border-color); flex-wrap:wrap; gap:10px;">
+                         <h3 style="margin:0;"><i class="fas fa-boxes" style="color:var(--primary-color);"></i> Category-wise Sales & Units Ledger</h3>
+                         <span style="font-size:0.9rem; color:var(--text-color-muted);" id="invoicing-today-date">Date & Time Ledger</span>
+                     </div>
+
+                     <!-- Date Range Selector Controls -->
+                     <div style="padding: 1rem 1.8rem; background: var(--bg-card); border-bottom: 1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                         <div style="display:flex; align-items:center; gap:8px;">
+                             <label for="category-summary-preset" style="font-weight:bold; font-size:0.9rem;"><i class="fas fa-calendar-alt" style="color:var(--primary-color);"></i> Select Date Period:</label>
+                             <select id="category-summary-preset" style="padding:6px 12px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--text-color-primary); font-size:0.9rem;">
+                                 <option value="today" selected>Today</option>
+                                 <option value="yesterday">Yesterday</option>
+                                 <option value="7d">Last 7 Days</option>
+                                 <option value="1m">This Month</option>
+                                 <option value="all">All Orders (No Date Filter)</option>
+                                 <option value="custom">Custom Date Range</option>
+                             </select>
+                         </div>
+
+                         <div id="category-summary-custom-range" style="display:none; align-items:center; gap:8px; flex-wrap:wrap;">
+                             <input type="date" id="category-summary-start-date" style="padding:6px 10px; font-size:0.85rem; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--text-color-primary);">
+                             <span>to</span>
+                             <input type="date" id="category-summary-end-date" style="padding:6px 10px; font-size:0.85rem; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--text-color-primary);">
+                             <button id="category-summary-filter-btn" type="button" class="btn-primary" style="padding:6px 14px; font-size:0.85rem;">
+                                 <i class="fas fa-filter"></i> Apply Filter
+                             </button>
+                         </div>
+                     </div>
+
+                     <div id="category-summary-container" style="padding: 1.2rem;">
+                         <p class="muted-text">Loading category breakdown...</p>
+                     </div>
+                 </div>
+             </section>
+
+             <section class="page" id="page-invoice-history" style="display: none;">
+                 <div class="page-header"><h1>Invoice History</h1></div>
+                <div class="table-container"><div class="table-wrapper"><table id="invoice-history-table"><thead><tr><th>Date</th><th>Inv #</th><th>Customer</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="invoice-history-body"></tbody></table></div></div>
+            </section>
+
+            <section class="page" id="page-contacts" style="display: none;">
+                 <div class="page-header"><h1>Contact Management</h1></div>
+                <form id="add-contact-form" class="form-card"><h3><i class="fas fa-user-plus"></i> Add Contact</h3><div class="form-grid"><div class="form-group"><label for="contact-name">Name:</label><input type="text" id="contact-name" required></div><div class="form-group"><label for="contact-type">Type:</label><select id="contact-type" required><option value="Customer">Customer</option><option value="Supplier">Supplier</option></select></div><div class="form-group"><label for="contact-email">Email:</label><input type="email" id="contact-email"></div><div class="form-group"><label for="contact-phone">Phone:</label><input type="text" id="contact-phone"></div></div><button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add</button></form>
+                <div class="table-container"><h3><i class="fas fa-list-ul"></i> Your Contacts</h3><div class="table-wrapper"><table id="contacts-table"><thead><tr><th>Name</th><th>Type</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead><tbody id="contacts-table-body"></tbody></table></div></div>
+            </section>
+
+            <section class="page" id="page-settings" style="display: none;">
+                 <div class="page-header"><h1>Settings</h1></div>
+                <div class="settings-grid">
+                    <div class="form-card"><h3><i class="fas fa-building"></i> Business Profile</h3><p><small>Appears on invoices/receipts.</small></p><form id="business-profile-form"><div class="form-group"><label for="setting-business-name">Name:</label><input type="text" id="setting-business-name"></div><div class="form-group"><label for="setting-business-address">Address:</label><input type="text" id="setting-business-address"></div><div class="form-group"><label for="setting-business-phone">Phone:</label><input type="text" id="setting-business-phone"></div><button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save Profile</button></form></div>
+                    <div class="form-card"><h3><i class="fas fa-dollar-sign"></i> Currency</h3><p><small>Symbol/Code (e.g., $, PKR, £, ₹).</small></p><form id="currency-setting-form"><div class="form-group"><label for="setting-currency">Symbol/Code (Max 5 chars):</label><input type="text" id="setting-currency" placeholder="$" maxlength="5" required style="width: 100px;"></div><button type="submit" class="btn-primary"><i class="fas fa-check"></i> Set Currency</button></form></div>
+                    <div class="form-card"><h3><i class="fas fa-download"></i> Data Export</h3><p><small>Download backups (CSV format).</small></p><div class="button-group"><button id="export-products-btn" class="btn-secondary"><i class="fas fa-boxes"></i> Products</button><button id="export-sales-btn" class="btn-secondary"><i class="fas fa-cash-register"></i> Sales</button><button id="export-expenses-btn" class="btn-secondary"><i class="fas fa-receipt"></i> Expenses</button></div></div>
+                    
+                    <!-- Danger Zone Factory Reset -->
+                    <div class="form-card" style="border: 2px solid var(--danger-color); background: rgba(229, 115, 115, 0.05); grid-column: 1 / -1; margin-top: 1rem;">
+                        <h3 style="color: var(--danger-color); border-bottom-color: rgba(229, 115, 115, 0.3);">
+                            <i class="fas fa-exclamation-triangle" style="color: var(--danger-color);"></i> Danger Zone - Factory Reset
+                        </h3>
+                        <p><small style="color: var(--danger-color); font-size:0.9rem;">Wipe out ALL business data (Products, Sales, Returns, Expenses, Field Orders, Invoices, Contacts, Staff) permanently from Firebase database.</small></p>
+                        <button id="reset-all-data-btn" type="button" class="btn-delete" style="background: var(--danger-color); color: #fff; padding: 12px 20px; font-weight: bold; border: none; margin-top: 10px; font-size: 1rem; cursor: pointer; border-radius: 6px;">
+                            <i class="fas fa-trash-alt"></i> Reset All Business Data (Wipe Everything)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="page-staff-roles" style="display: none;">
+                 <div class="page-header"><h1>Staff Management</h1></div>
+                <form id="add-staff-form" class="form-card">
+                    <h3><i class="fas fa-user-plus"></i> Add Staff Member</h3>
+                    <p><small>Create staff credentials and set feature access permissions.</small></p>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="staff-email">Staff Email:</label>
+                            <input type="email" id="staff-email" placeholder="staff@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="staff-password">Assign Password:</label>
+                            <input type="password" id="staff-password" placeholder="Min 6 characters" minlength="6" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="staff-role">Role Title:</label>
+                            <select id="staff-role" required>
+                                <option value="Order Taker">Order Taker</option>
+                                <option value="Supply Man">Supply Man</option>
+                                <option value="Salesperson">Salesperson</option>
+                                <option value="Accountant">Accountant</option>
+                                <option value="Manager">Manager</option>
+                                <option value="Custom">Custom Role</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group grid-full-width" style="margin-top: 1rem;">
+                        <label><strong>Select Allowed Pages / Permissions:</strong></label>
+                        <div class="permissions-grid" style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 6px;">
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-dashboard" checked> Dashboard</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-inventory" checked> Inventory</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-sales" checked> Sales (POS)</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-returns"> Sales Returns</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-purchase-orders"> Purchase Orders</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-expenses"> Expenses</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-reports"> Reports</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-invoicing"> Create Invoice</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-invoice-history"> Invoice History</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-order-taker"> Order Taker</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-supply-man"> Supply Man Page</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-contacts"> Contacts</label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" class="staff-perm-cb" value="page-settings"> Settings</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="margin-top: 1rem;"><i class="fas fa-plus"></i> Create & Grant Access</button>
+                </form>
+                <div class="table-container"><h3><i class="fas fa-users"></i> Current Staff</h3><div class="table-wrapper"><table id="staff-table"><thead><tr><th>Email</th><th>Role</th><th>Allowed Pages</th><th>Actions</th></tr></thead><tbody id="staff-table-body"></tbody></table></div></div>
+            </section>
+
+            <section class="page" id="page-order-taker" style="display: none;">
+                 <div class="page-header">
+                     <h1><i class="fas fa-clipboard-list" style="color:var(--primary-color);"></i> Order Taker (Field Sales)</h1>
+                 </div>
+
+                 <!-- Order Taking Form & Products Grid -->
+                 <div class="sales-grid-container">
+                     <div>
+                         <div class="form-card" style="margin-bottom: 1rem; padding: 1rem;">
+                              <div class="form-group" style="margin-bottom: 0.8rem;">
+                                  <label for="order-taker-customer-search"><strong>Select / Search Shop / Customer:</strong></label>
+                                  <input type="text" id="order-taker-customer-search" placeholder="🔍 Type shop name or phone to search..." style="margin-bottom: 6px; padding: 8px 12px; font-size: 0.95rem; border-radius: 6px; border: 1px solid var(--input-border); background: var(--input-bg); color: var(--text-color-primary);">
+                                  <select id="order-taker-customer-select" required>
+                                      <option value="">-- Select Shop / Customer --</option>
+                                  </select>
+                              </div>
+                             <div class="form-group" style="margin-bottom: 0.5rem;">
+                                 <input type="text" id="order-taker-product-search" placeholder="Search products by name or category...">
+                             </div>
+                             
+                             <!-- Custom / External Item Addition (Bahir se khareedne wala maal) -->
+                             <div style="margin-top: 10px; padding: 10px; background: rgba(90, 145, 224, 0.08); border: 1px dashed var(--primary-color); border-radius: 6px;">
+                                 <h4 style="margin: 0 0 8px 0; font-size: 0.85rem; color: var(--primary-color); font-weight: bold;"><i class="fas fa-shopping-bag"></i> Add Out-of-Stock / External Item (Bahir se Khareedne wala)</h4>
+                                 <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                                     <input type="text" id="order-taker-custom-name" placeholder="Item Name" style="flex: 2; min-width: 130px; padding: 6px 8px; font-size: 0.85rem;">
+                                     <input type="number" id="order-taker-custom-qty" placeholder="Qty" min="1" value="1" style="width: 60px; padding: 6px; font-size: 0.85rem;">
+                                     <input type="number" id="order-taker-custom-sellprice" placeholder="Sell Price" min="0" step="0.01" style="flex: 1; min-width: 80px; padding: 6px 8px; font-size: 0.85rem;">
+                                     <button id="add-order-taker-custom-item-btn" type="button" class="btn-primary" style="padding: 6px 10px; font-size: 0.85rem;"><i class="fas fa-plus"></i> Add</button>
+                                 </div>
+                             </div>
+                         </div>
+                         <div id="order-taker-product-grid">
+                             <p class="muted-text">Select a customer & search products...</p>
+                         </div>
+                     </div>
+
+                     <div class="form-card">
+                         <h3><i class="fas fa-shopping-cart"></i> Current Order Sheet</h3>
+                         <div id="order-taker-items-list" style="min-height: 180px; max-height: 380px; overflow-y: auto;">
+                             <p style="text-align:center; color:var(--text-color-muted);">No items in order</p>
+                         </div>
+                         <div class="cart-totals" style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 0.8rem;">
+                             <div class="total-row" style="font-size: 1.2rem; font-weight: bold; display:flex; justify-content:space-between;">
+                                 <span>Order Total:</span>
+                                 <span id="order-taker-total">$0.00</span>
+                             </div>
+                             <button id="save-order-taker-draft-btn" class="btn-primary" style="width: 100%; margin-top: 1rem; padding: 12px; font-size: 1.1rem;">
+                                 <i class="fas fa-save"></i> Save Shop Order (Draft)
+                             </button>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Daily Ledger Dashboard -->
+                 <div class="table-container" style="margin-top: 2rem;">
+                     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 1.2rem 1.8rem; border-bottom: 1px solid var(--border-color); gap: 10px;">
+                         <h3 style="margin:0;"><i class="fas fa-book-open" style="color:var(--primary-color);"></i> Today's Field Orders Ledger</h3>
+                          <div style="display: flex; gap: 10px;">
+                              <button id="print-daily-orders-ledger-btn" class="btn-secondary"><i class="fas fa-print"></i> Print Daily Ledger</button>
+                          </div>
+                     </div>
+                     <div class="table-wrapper">
+                         <table id="order-taker-ledger-table">
+                             <thead>
+                                 <tr>
+                                     <th>Date & Time</th>
+                                     <th>Shop / Customer</th>
+                                     <th>Items Summary</th>
+                                     <th>Total Amount</th>
+                                     <th>Status</th>
+                                     <th>Actions</th>
+                                 </tr>
+                             </thead>
+                             <tbody id="order-taker-ledger-body">
+                                 <tr><td colspan="6">No orders logged today.</td></tr>
+                             </tbody>
+                         </table>
+                     </div>
+                     <div id="order-taker-ledger-summary" style="padding: 12px 1.8rem; background: rgba(0,0,0,0.03); border-top: 1px solid var(--border-color); display: flex; flex-wrap: wrap; justify-content: space-between; font-weight: bold; font-size: 1.05em; gap: 10px;">
+                         <span>Total Ordered Units: <span id="ledger-total-units" style="color:var(--primary-color);">0</span> units</span>
+                         <span>Total Ledger Amount: <span id="ledger-total-amount" style="color:#25D366;">$0.00</span></span>
+                     </div>
+                 </div>
+            </section>
+
+            <section class="page" id="page-supply-man" style="display: none;">
+                 <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem;">
+                     <div>
+                         <h1 style="margin:0;"><i class="fas fa-truck-loading" style="color:var(--primary-color);"></i> Supply Man / Dispatcher</h1>
+                         <p style="color:var(--text-color-muted); margin-top:4px; margin-bottom:0;">Deliver shop-by-shop, click tick ✔ to confirm each delivery, update Sales & GP/NP live, and print daily supply ledger.</p>
+                     </div>
+                     <button id="print-supply-ledger-btn" class="btn-secondary"><i class="fas fa-print"></i> Print Supply Delivery Ledger</button>
+                 </div>
+                 
+                 <div id="supply-man-stats-bar" style="display:flex; flex-wrap:wrap; gap:15px; margin-bottom:1.5rem; background:rgba(255,255,255,0.05); padding:1rem 1.5rem; border-radius:8px; border:1px solid var(--border-color);">
+                     <div style="flex:1; min-width:180px;">
+                         <span style="color:var(--text-color-muted); font-size:0.85rem;">Shops Delivered Today:</span>
+                         <h3 id="supply-stat-shops" style="margin:2px 0; color:#25D366;">0 / 0</h3>
+                     </div>
+                     <div style="flex:1; min-width:180px;">
+                         <span style="color:var(--text-color-muted); font-size:0.85rem;">Total Delivered Cash Collected:</span>
+                         <h3 id="supply-stat-cash" style="margin:2px 0; color:var(--primary-color);">$0.00</h3>
+                     </div>
+                     <div style="flex:1; min-width:180px;">
+                         <span style="color:var(--text-color-muted); font-size:0.85rem;">Spot Returned Units:</span>
+                         <h3 id="supply-stat-returns" style="margin:2px 0; color:var(--danger-color);">0 units</h3>
+                     </div>
+                 </div>
+
+                 <div class="table-container">
+                     <h3><i class="fas fa-shipping-fast" style="color:#25D366;"></i> Shop Deliveries Route</h3>
+                     <div id="supply-man-orders-list" style="display:flex; flex-direction:column; gap:20px; padding: 1.2rem;">
+                         <p class="muted-text">No shop orders to deliver.</p>
+                     </div>
+                 </div>
+             </section>
+
+             <!-- Billings & Payments Page (1% Software Usage Fee) -->
+             <section class="page" id="page-billings" style="display: none;">
+                 <div class="page-header">
+                     <div>
+                         <h1 style="margin:0;"><i class="fas fa-file-invoice-dollar" style="color:var(--primary-color);"></i> Billings & Payments</h1>
+                         <p style="color:var(--text-color-muted); margin-top:4px; margin-bottom:0;">Daily 1% software usage fee calculated automatically from daily sales. Mark as Paid to deduct from Gross Profit (GP).</p>
+                     </div>
+                 </div>
+
+                 <!-- Today's 1% Software Fee Card -->
+                 <div class="form-card" style="margin-bottom: 1.5rem; border-left: 4px solid var(--primary-color);">
+                     <h3><i class="fas fa-calendar-day" style="color: var(--primary-color);"></i> Today's Software Usage Fee</h3>
+                     <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; margin-top: 1rem;">
+                         <div>
+                             <span style="color: var(--text-color-muted); font-size: 0.85rem;">Today's Total Sales:</span>
+                             <h2 id="billing-today-sales" style="margin: 4px 0; color: var(--text-color);">PKR 0.00</h2>
+                         </div>
+                         <div>
+                             <span style="color: var(--text-color-muted); font-size: 0.85rem;">Total 1% Fee (1% of Sales):</span>
+                             <h2 id="billing-today-fee" style="margin: 4px 0; color: var(--primary-color);">PKR 0.00</h2>
+                         </div>
+                         <div>
+                             <span style="color: var(--text-color-muted); font-size: 0.85rem;">Already Paid Amount:</span>
+                             <h2 id="billing-today-paid" style="margin: 4px 0; color: #25D366;">PKR 0.00</h2>
+                         </div>
+                         <div>
+                             <span style="color: var(--text-color-muted); font-size: 0.85rem;">Pending Unpaid Fee:</span>
+                             <h2 id="billing-today-pending" style="margin: 4px 0; color: var(--danger-color);">PKR 0.00</h2>
+                         </div>
+                         <div>
+                             <span style="color: var(--text-color-muted); font-size: 0.85rem;">Status:</span>
+                             <div id="billing-today-status-badge" style="margin-top: 4px;">
+                                 <span class="badge-pending">Pending</span>
+                             </div>
+                         </div>
+                         <div>
+                             <button id="billing-today-pay-btn" class="btn-primary" style="padding: 10px 18px; font-size: 0.95rem;">
+                                 <i class="fas fa-check-circle"></i> Pay Unpaid Fee
+                             </button>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Historical Billings & Payments Ledger -->
+                 <div class="table-container">
+                     <h3><i class="fas fa-history" style="color: var(--primary-color);"></i> Billing & Payment History Log</h3>
+                     <div class="table-wrapper" style="max-height: 450px; overflow-y: auto;">
+                         <table id="billings-history-table">
+                             <thead>
+                                 <tr>
+                                     <th>Date</th>
+                                     <th>Total Daily Sales</th>
+                                     <th>1% Fee Amount</th>
+                                     <th>Paid Amount</th>
+                                     <th>Pending Fee</th>
+                                     <th>Status</th>
+                                     <th>Action</th>
+                                 </tr>
+                             </thead>
+                             <tbody id="billings-history-body">
+                                 <tr><td colspan="7" class="muted-text" style="text-align: center;">No billing records available yet.</td></tr>
+                             </tbody>
+                         </table>
+                     </div>
+                 </div>
+             </section>
+
+             <!-- Khata (Credit Ledger) Page -->
+             <section class="page" id="page-khata" style="display: none;">
+                 <div class="page-header">
+                     <div>
+                         <h1 style="margin:0;"><i class="fas fa-book" style="color:var(--primary-color);"></i> Khata (Credit Ledger)</h1>
+                         <p style="color:var(--text-color-muted); margin-top:4px; margin-bottom:0;">Manage customer & supplier credit transactions (Udhaar), track pending balances, record settlements, and print receipts.</p>
+                     </div>
+                 </div>
+
+                 <!-- Khata Summary Cards -->
+                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 1.5rem;">
+                     <div class="stat-card" style="border-left-color: var(--danger-color);">
+                         <h4>Lena Baki (Receivable)</h4>
+                         <h3 id="khata-stat-receivable" style="color: var(--danger-color); margin: 4px 0;">PKR 0.00</h3>
+                         <span>(Credit given to Customers)</span>
+                     </div>
+                     <div class="stat-card" style="border-left-color: #f59e0b;">
+                         <h4>Dena Baki (Payable)</h4>
+                         <h3 id="khata-stat-payable" style="color: #f59e0b; margin: 4px 0;">PKR 0.00</h3>
+                         <span>(Credit taken from Suppliers)</span>
+                     </div>
+                     <div class="stat-card" style="border-left-color: #25D366;">
+                         <h4>Total Settled Amount</h4>
+                         <h3 id="khata-stat-settled" style="color: #25D366; margin: 4px 0;">PKR 0.00</h3>
+                         <span>(Paid / Received Settlements)</span>
+                     </div>
+                 </div>
+
+                 <!-- Add New Khata Entry Form -->
+                 <form id="add-khata-form" class="form-card" style="margin-bottom: 1.5rem;">
+                     <h3><i class="fas fa-plus-circle"></i> Add New Khata / Credit Entry</h3>
+                     <div class="form-grid">
+                         <div class="form-group">
+                             <label for="khata-contact-select">Select Party / Contact:</label>
+                             <select id="khata-contact-select" required>
+                                 <option value="">-- Select Customer or Supplier --</option>
+                             </select>
+                         </div>
+                         <div class="form-group">
+                             <label for="khata-type-select">Transaction Type:</label>
+                             <select id="khata-type-select" required>
+                                 <option value="given" selected>Udhaar Diya (Credit Given to Customer)</option>
+                                 <option value="taken">Udhaar Kiya (Credit Taken from Supplier)</option>
+                             </select>
+                         </div>
+                         <div class="form-group">
+                             <label for="khata-total-amount">Total Credit Amount:</label>
+                             <input type="number" id="khata-total-amount" min="0" step="0.01" placeholder="0.00" required>
+                         </div>
+                         <div class="form-group">
+                             <label for="khata-paid-amount">Initial Paid / Received Amount (Opt):</label>
+                             <input type="number" id="khata-paid-amount" min="0" step="0.01" value="0" placeholder="0.00">
+                         </div>
+                         <div class="form-group grid-full-width">
+                             <label for="khata-notes">Notes / Item Details (Opt):</label>
+                             <input type="text" id="khata-notes" placeholder="e.g. 5 bags cement, invoice #102, cash partial payment...">
+                         </div>
+                     </div>
+                     <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save Khata Entry</button>
+                 </form>
+
+                 <!-- Khata Transactions Ledger Table -->
+                 <div class="table-container">
+                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem;">
+                         <h3><i class="fas fa-list" style="color: var(--primary-color);"></i> Khata Ledger Register</h3>
+                         <input type="text" id="khata-search-input" placeholder="Search by name, type or note..." style="width: 250px;">
+                     </div>
+                     <div class="table-wrapper" style="max-height: 500px; overflow-y: auto;">
+                         <table id="khata-table">
+                             <thead>
+                                 <tr>
+                                     <th>Date</th>
+                                     <th>Party Name</th>
+                                     <th>Type</th>
+                                     <th>Total Amount</th>
+                                     <th>Paid/Recv Amount</th>
+                                     <th>Pending Balance</th>
+                                     <th>Status</th>
+                                     <th>Actions</th>
+                                 </tr>
+                             </thead>
+                             <tbody id="khata-table-body">
+                                 <tr><td colspan="8" class="muted-text" style="text-align: center;">No Khata entries recorded yet.</td></tr>
+                             </tbody>
+                         </table>
+                     </div>
+                 </div>
+             </section>
+
+        </main> </div> <div id="invoice-view-modal" class="modal-overlay"> <div class="modal-content form-card"><button class="modal-close-btn" aria-label="Close modal">&times;</button><h2>Invoice Details</h2><div id="modal-invoice-content"><p><strong>ID:</strong> <span id="modal-invoice-id"></span></p><p><strong>Date:</strong> <span id="modal-invoice-date"></span></p><p><strong>Customer:</strong> <span id="modal-invoice-customer"></span></p><hr><h4>Items:</h4><div id="modal-invoice-items"></div><hr class="cart-divider"><div class="cart-total-line"><strong>Subtotal:</strong><span id="modal-invoice-subtotal"></span></div><div class="cart-total-line" id="modal-invoice-total-main"><strong>Total:</strong><span id="modal-invoice-total"></span></div><div style="text-align:center;margin-top:15px;padding-top:10px;border-top:1px dashed var(--border-color);font-size:0.85rem;color:var(--text-color-muted);"><p style="margin:2px 0;font-weight:600;">Software lazycarts</p><p style="margin:2px 0;display:flex;align-items:center;justify-content:center;gap:5px;"><i class="fab fa-whatsapp" style="color:#25D366;"></i><span>03297183510</span></p></div></div><button id="modal-print-invoice-btn" class="btn-secondary"><i class="fas fa-print"></i> Print/PDF</button></div></div>
+    <div id="po-create-modal" class="modal-overlay"> <div class="modal-content form-card"><button class="modal-close-btn" aria-label="Close modal">&times;</button><h2>Create Purchase Order</h2><form id="create-po-form"><div class="form-grid"><div class="form-group"><label for="po-supplier-select">Supplier:</label><select id="po-supplier-select" required><option value="">-- Select --</option></select></div><div class="form-group"><label for="po-date">Order Date:</label><input type="date" id="po-date" required></div></div><hr><h4>Add Products</h4><input type="text" id="po-product-search" placeholder="Search inventory..." style="margin-bottom: 1rem;"><div id="po-product-grid"></div><h4>Order Items</h4><div id="po-items-list"></div><button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save PO</button></form></div></div>
+    <div id="po-view-modal" class="modal-overlay"> <div class="modal-content form-card"><button class="modal-close-btn" aria-label="Close modal">&times;</button><h2>Purchase Order Details</h2><div id="modal-po-details"><p><strong>PO #:</strong> <span id="modal-po-id"></span></p><p><strong>Date:</strong> <span id="modal-po-date"></span></p><p><strong>Supplier:</strong> <span id="modal-po-supplier"></span></p><p><strong>Status:</strong> <span id="modal-po-status"></span></p></div><hr><h4>Items on Order</h4><div class="table-wrapper"><table id="modal-po-items-table"><thead><tr><th>Product</th><th>Ordered</th><th>Received</th><th>Receive Now</th></tr></thead><tbody id="modal-po-items-body"></tbody></table></div><button id="receive-po-items-btn" class="btn-primary"><i class="fas fa-check"></i> Receive Items</button></div></div>
+
+    <!-- Custom Factory Reset Confirmation Modal (100% Mobile Touch Compatible) -->
+    <div id="reset-confirm-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content form-card" style="max-width: 480px; text-align: center; border: 2px solid var(--danger-color);">
+            <button class="modal-close-btn" id="close-reset-modal-btn" aria-label="Close modal">&times;</button>
+            <h2 style="color: var(--danger-color); font-size: 1.4rem;">
+                <i class="fas fa-exclamation-triangle"></i> Factory Reset Confirmation
+            </h2>
+            <p style="color: var(--text-color-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
+                This will permanently wipe out <strong>ALL PRODUCTS, SALES, RETURNS, EXPENSES, FIELD ORDERS, INVOICES, CONTACTS, AND STAFF ACCOUNTS</strong> from Firebase database.
+            </p>
+            <div class="form-group" style="margin-bottom: 1.2rem; text-align: left;">
+                <label for="reset-confirm-input" style="color: var(--danger-color); font-weight: bold;">
+                    Type "RESET" (in capital letters) to confirm:
+                </label>
+                <input type="text" id="reset-confirm-input" placeholder="Type RESET here" style="text-align: center; font-weight: bold; letter-spacing: 2px; font-size: 1.1rem;">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <button id="cancel-reset-modal-btn" type="button" class="btn-secondary" style="padding: 10px 20px;">Cancel</button>
+                <button id="execute-reset-modal-btn" type="button" class="btn-delete" style="background: var(--danger-color); color: #fff; padding: 10px 20px; font-weight: bold; border: none; border-radius: 6px;">
+                    <i class="fas fa-trash-alt"></i> Confirm Wipeout
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="product-edit-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content form-card">
+            <button class="modal-close-btn" aria-label="Close modal">&times;</button>
+            <h2>Edit Product Details</h2>
+            <form id="edit-product-form">
+                <input type="hidden" id="edit-product-id">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="edit-product-name">Product Name:</label>
+                        <input type="text" id="edit-product-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-product-category">Category:</label>
+                        <input type="text" id="edit-product-category">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-product-unit">Unit Type:</label>
+                        <select id="edit-product-unit">
+                            <option value="Pcs">Pcs (Units/Pieces)</option>
+                            <option value="Kg">Kg (Kilograms)</option>
+                            <option value="Ltr">Ltr (Liters)</option>
+                            <option value="Gm">Gm (Grams)</option>
+                            <option value="Ml">Ml (Milliliters)</option>
+                            <option value="Box">Box (Boxes)</option>
+                            <option value="Pack">Pack (Packs)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-product-stock">Current Stock:</label>
+                        <input type="number" id="edit-product-stock" value="0" min="0" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-product-reorder-point">Reorder Point:</label>
+                        <input type="number" id="edit-product-reorder-point" min="0" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-product-buy-price">Buy Price (Unit):</label>
+                        <input type="number" id="edit-product-buy-price" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-product-sell-price">Sell Price (Unit):</label>
+                        <input type="number" id="edit-product-sell-price" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group grid-full-width">
+                        <label for="edit-product-supplier">Supplier:</label>
+                        <input type="text" id="edit-product-supplier">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Khata Edit Modal -->
+    <div id="khata-edit-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content form-card" style="max-width: 500px;">
+            <button class="modal-close-btn" id="close-khata-edit-modal-btn" aria-label="Close modal">&times;</button>
+            <h2><i class="fas fa-edit"></i> Edit Khata Entry</h2>
+            <form id="edit-khata-form">
+                <input type="hidden" id="edit-khata-id">
+                <div class="form-group">
+                    <label for="edit-khata-contact-name">Party Name:</label>
+                    <input type="text" id="edit-khata-contact-name" readonly style="opacity:0.8; background:rgba(255,255,255,0.05);">
+                </div>
+                <div class="form-group">
+                    <label for="edit-khata-total-amount">Total Credit Amount:</label>
+                    <input type="number" id="edit-khata-total-amount" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-khata-paid-amount">Total Paid / Received Amount:</label>
+                    <input type="number" id="edit-khata-paid-amount" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-khata-notes">Notes / Details:</label>
+                    <input type="text" id="edit-khata-notes">
+                </div>
+                <button type="submit" class="btn-primary" style="margin-top: 1rem;"><i class="fas fa-save"></i> Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Khata Receipt Modal -->
+    <div id="khata-receipt-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content form-card" style="max-width: 480px;">
+            <button class="modal-close-btn" id="close-khata-receipt-modal-btn" aria-label="Close modal">&times;</button>
+            <h2>Khata Transaction Receipt</h2>
+            <div id="khata-receipt-content" style="background: #fff; color: #000; padding: 20px; border-radius: 6px; font-family: monospace; line-height: 1.5; text-align: left; font-size: 0.9rem;">
+                <!-- Dynamically populated thermal receipt -->
+            </div>
+            <div style="margin-top: 15px; text-align: center;">
+                <button id="print-khata-receipt-btn" class="btn-secondary"><i class="fas fa-print"></i> Print / Save Receipt</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Blocked Account Overlay Modal -->
+    <div id="blocked-account-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 99999; align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: var(--card-bg, #1e293b); color: var(--text-color, #fff); max-width: 480px; width: 100%; border-radius: 14px; border: 2px solid #ef4444; padding: 2.2rem; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
+            <div style="width: 75px; height: 75px; background: rgba(239,68,68,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; color: #ef4444; font-size: 2.5rem;">
+                <i class="fas fa-ban"></i>
+            </div>
+            <h2 style="margin: 0 0 10px; color: #ef4444; font-size: 1.6rem;">Account Blocked!</h2>
+            <p style="font-size: 1.05rem; color: var(--text-color-muted, #cbd5e1); margin-bottom: 1.5rem; line-height: 1.6;">
+                Aapka account 1% software usage fee pending hone ki wajah se block kar diya gaya hai.<br><br>
+                <strong>Pehla software fee pay karein ya Admin se rabta karein.</strong>
+            </p>
+            <div style="background: rgba(255,255,255,0.05); padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; margin-bottom: 1.5rem; border: 1px solid var(--border-color, rgba(255,255,255,0.1));">
+                <i class="fab fa-whatsapp" style="color: #25D366; font-size: 1.2rem; margin-right: 6px;"></i> Admin WhatsApp: <strong>03297183510</strong>
+            </div>
+            <button onclick="window.location.reload();" style="width: 100%; padding: 12px; font-size: 1rem; font-weight: bold; background: #ef4444; border: none; border-radius: 8px; color: white; cursor: pointer; transition: 0.2s;">
+                <i class="fas fa-redo"></i> Refresh & Try Again
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script> <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/firebase-config.js"></script> <script src="js/auth.js"></script> <script src="js/app.js"></script> </body>
+</html>
